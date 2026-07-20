@@ -153,17 +153,10 @@ def run_custom_model(inputs, tokenizer):
     
     return generated_text
 
-def create_dummy_pdf():
-    # Simple script to create a dummy pdf for testing if none is provided
-    from reportlab.pdfgen import canvas
-    c = canvas.Canvas("dummy.pdf")
-    c.drawString(100, 750, "This is a test PDF document.")
-    c.drawString(100, 730, "DeepSeek-OCR will extract this text.")
-    c.save()
-    print("Created dummy.pdf")
+
 
 def main():
-    pdf_path = "dummy.pdf"
+    pdf_path = "states_of_India.pdf"
     
     try:
         import reportlab
@@ -171,7 +164,6 @@ def main():
         import os
         os.system("pip install reportlab")
         
-    create_dummy_pdf()
     
     print(f"Converting {pdf_path} to images...")
     images = pdf_to_images(pdf_path)
